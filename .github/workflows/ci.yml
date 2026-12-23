@@ -1,0 +1,19 @@
+name: Topic 8 CI Check
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  check-app:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Grab the code from GitHub
+        uses: actions/checkout@v4
+
+      - name: Show Python version
+        run: python3 --version
+
+      - name: Check app.py for syntax errors
+        run: python3 -m py_compile app.py
